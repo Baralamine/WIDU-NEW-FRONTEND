@@ -1,0 +1,2401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WIDU.africa - Support Micro & Small businesses in Africa</title>
+
+  <style>
+    :root {
+      --blue-950: #001a6e;
+      --blue-700: #002087;
+      --blue-600: #0033b8;
+      --blue-100: #eef0f9;
+      --yellow: #ff9700;
+      --green: #19beaa;
+      --green-100: #e9f9f7;
+      --purple: #8f4099;
+      --coral: #ff615c;
+      --text: #1d2939;
+      --muted: #667085;
+      --line: #d9e2ec;
+      --surface: #ffffff;
+      --background: #f5f8fc;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow: 0 16px 40px rgba(16, 40, 74, 0.09);
+      --font-body: "Noto Sans SemiCondensed", "Segoe UI", Arial, sans-serif;
+      --font-display: "Gabriello", "Noto Sans SemiCondensed", "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ---------- BODY: Noto Sans SemiCondensed (300 / 400 / 700 / 800) ---------- */
+    @font-face {
+      font-family: "Noto Sans SemiCondensed";
+      src: url("NotoSans-SemiCondensedLight.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 300;
+      font-stretch: 87.5%;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans SemiCondensed";
+      src: url("NotoSans-SemiCondensedRegular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-stretch: 87.5%;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans SemiCondensed";
+      src: url("NotoSans-SemiCondensedBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 700;
+      font-stretch: 87.5%;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans SemiCondensed";
+      src: url("NotoSans-SemiCondensedExtraBold.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 800;
+      font-stretch: 87.5%;
+      font-display: swap;
+    }
+
+    /* ---------- DISPLAY: Gabriello ---------- */
+    @font-face {
+      font-family: "Gabriello";
+      src: url("Gabriello-Regular.otf") format("opentype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--background);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---------- ALL TITLES use Gabriello ---------- */
+    h1,
+    h2,
+    h3,
+    .section-heading h2,
+    .application-card h2,
+    .grant-card h3,
+    .step h3,
+    .local-call-note h3,
+    .impact-inner h2,
+    .support-inner h2,
+    .footer h3,
+    .anna-header strong {
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+
+    /* Keep letter-spacing tighter on large headings so the display font
+       reads as intended */
+    h1,
+    h2 {
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      letter-spacing: -0.015em;
+    }
+
+    /* Non-title text remains in the body font */
+    .eyebrow,
+    .hero-description,
+    p,
+    li,
+    a,
+    span,
+    label,
+    strong,
+    button,
+    select,
+    input,
+    textarea,
+    figcaption {
+      font-family: var(--font-body);
+    }
+
+    /* Strong (bold body text) stays in body font and bold weight */
+    strong,
+    .persona-text strong,
+    .grant-points strong,
+    .trust-strip strong,
+    .footer strong {
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: var(--blue-950);
+      background: var(--yellow);
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(217, 226, 236, 0.8);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      min-height: 76px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 48px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 10px;
+      color: var(--blue-950);
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 180ms ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a:focus-visible {
+      background: var(--blue-100);
+    }
+
+    .desktop-nav a::after {
+      position: absolute;
+      right: 10px;
+      bottom: 5px;
+      left: 10px;
+      height: 2px;
+      background: var(--yellow);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .desktop-nav a:hover {
+      color: var(--blue-950);
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 32, 135, 0.1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-select {
+      min-height: 42px;
+      padding: 8px 34px 8px 12px;
+      color: var(--text);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 180ms ease;
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--blue-600);
+      box-shadow: 0 8px 20px rgba(0, 32, 135, 0.2);
+    }
+
+    .button-primary:hover {
+      background: var(--purple);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      color: var(--blue-700);
+      background: white;
+      border-color: #bad0e8;
+    }
+
+    .button-secondary:hover {
+      background: var(--blue-100);
+    }
+
+    .button-full {
+      width: 100%;
+    }
+
+    .mobile-nav {
+      display: none;
+      max-width: 1132px;
+      margin: 0 auto 12px;
+      padding: 8px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .mobile-nav.is-open {
+      display: grid;
+      gap: 4px;
+    }
+
+    .mobile-nav a {
+      padding: 12px 14px;
+      color: var(--blue-950);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 180ms ease;
+    }
+
+    .mobile-nav a:hover {
+      background: var(--blue-100);
+    }
+
+    .mobile-nav a[href="#application"] {
+      color: var(--blue-950);
+      background: var(--yellow);
+    }
+
+    .mobile-nav a[href="#application"]:hover {
+      background: var(--green);
+    }
+
+    /* ---------- HERO ---------- */
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255, 97, 92, 0.14), transparent 17%),
+        radial-gradient(circle at 76% 88%, rgba(25, 190, 170, 0.12), transparent 22%),
+        linear-gradient(135deg, #edf5ff 0%, #ffffff 72%);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 620px;
+      padding: 76px 24px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+      align-items: center;
+      gap: 52px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--blue-700);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 0;
+      color: var(--blue-950);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin: 24px 0 28px;
+      color: #45556c;
+      font-size: 19px;
+    }
+
+    .hero-photo-strip {
+      width: 100%;
+      height: 148px;
+      margin-top: 28px;
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 10px;
+    }
+
+    .hero-photo-strip img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .hero-photo-strip img:first-child {
+      object-position: center 32%;
+    }
+
+    .hero-photo-strip img:nth-child(2) {
+      object-position: center 52%;
+    }
+
+    /* ---------- APPLICATION FORM ---------- */
+    .application-card {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid #e1e8f0;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .application-card h2 {
+      margin: 0 0 18px;
+      color: var(--blue-950);
+      font-size: 23px;
+    }
+
+    .persona-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .persona-option {
+      position: relative;
+    }
+
+    .persona-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .persona-option label {
+      min-height: 92px;
+      padding: 15px 16px;
+      display: grid;
+      grid-template-columns: 44px 1fr 20px;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .persona-option input:checked + label {
+      border-color: var(--blue-600);
+      background: var(--blue-100);
+      box-shadow: 0 0 0 2px rgba(0, 32, 135, 0.12);
+    }
+
+    .persona-option input:focus-visible + label {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .persona-option:nth-child(2) .persona-icon {
+      color: var(--purple);
+      background: rgba(143, 64, 153, 0.1);
+    }
+
+    .persona-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: var(--blue-700);
+      background: #e8f1fb;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .persona-text strong,
+    .persona-text span {
+      display: block;
+    }
+
+    .persona-text strong {
+      margin-bottom: 2px;
+      font-size: 16px;
+    }
+
+    .persona-text span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .radio-mark {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #98a2b3;
+      border-radius: 50%;
+    }
+
+    .persona-option input:checked + label .radio-mark {
+      border: 5px solid var(--blue-600);
+    }
+
+    .country-field {
+      margin: 16px 0 14px;
+    }
+
+    .country-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .country-field select {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 12px;
+      color: var(--text);
+      background: white;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .eligibility-note {
+      min-height: 20px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ---------- TRUST STRIP ---------- */
+    .trust-strip {
+      max-width: 1180px;
+      margin: -24px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .trust-strip-inner {
+      min-height: 76px;
+      padding: 16px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      background: var(--green-100);
+      border: 1px solid rgba(25, 190, 170, 0.38);
+      border-radius: 14px;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      background: white;
+      border-radius: 50%;
+      font-size: 21px;
+    }
+
+    .trust-strip strong,
+    .trust-strip span {
+      display: block;
+    }
+
+    .trust-strip strong {
+      color: #00675d;
+    }
+
+    .trust-strip span {
+      color: #3e6864;
+      font-size: 14px;
+    }
+
+    .trust-link {
+      color: #00675d;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 24px;
+    }
+
+    .section-heading {
+      max-width: 660px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 12px;
+      color: var(--blue-950);
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.08;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .video-section {
+      padding-top: 40px;
+    }
+
+    .video-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 16 / 9;
+      background: var(--blue-950);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-copy {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .video-copy h3 {
+      margin: 0 0 12px;
+      color: var(--blue-950);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .video-copy p {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+
+    .video-fallback {
+      margin-top: 14px;
+      color: var(--blue-950);
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- GRANT CARDS ---------- */
+    .grant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grant-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .grant-card-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--blue-100);
+    }
+
+    .grant-card-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .grant-grid .grant-card:nth-child(2) .grant-card-image img {
+      object-position: center 20%;
+    }
+
+    .grant-tag {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      padding: 7px 11px;
+      color: var(--blue-950);
+      background: var(--yellow);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .grant-card-content {
+      padding: 24px;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .grant-card h3 {
+      margin: 0 0 9px;
+      color: var(--blue-950);
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .grant-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .grant-points {
+      margin: 0 0 22px;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    .grant-points li + li {
+      margin-top: 8px;
+    }
+
+    .grant-card .button {
+      margin-top: auto;
+    }
+
+    .grant-note {
+      margin: 22px 0 0;
+      padding: 16px 18px;
+      color: #42304a;
+      background: rgba(143, 64, 153, 0.08);
+      border-left: 4px solid var(--purple);
+      border-radius: 8px;
+    }
+
+    .grant-note a {
+      color: var(--blue-950);
+      font-weight: 700;
+    }
+
+    /* ---------- STEPS ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      position: relative;
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 28px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--blue-600);
+      border-radius: 50%;
+      font-family: var(--font-body);
+      font-weight: 800;
+    }
+
+    .step:nth-child(2) .step-number {
+      background: var(--purple);
+    }
+
+    .step:nth-child(3) .step-number {
+      color: var(--blue-950);
+      background: var(--yellow);
+    }
+
+    .step:nth-child(4) .step-number {
+      color: var(--blue-950);
+      background: var(--coral);
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      color: var(--blue-950);
+      font-size: 19px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-cta {
+      margin-top: 32px;
+    }
+
+    .local-call-note {
+      margin-top: 28px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      background: #f8f2f9;
+      border: 1px solid rgba(143, 64, 153, 0.22);
+      border-radius: var(--radius-md);
+    }
+
+    .local-call-note h3 {
+      margin: 0 0 6px;
+      color: var(--purple);
+      font-size: 19px;
+    }
+
+    .local-call-note p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ---------- IMPACT ---------- */
+    .impact-section {
+      background: var(--blue-950);
+      color: white;
+    }
+
+    .impact-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 24px;
+    }
+
+    .impact-inner h2 {
+      margin: 0 0 34px;
+      font-size: clamp(32px, 4vw, 44px);
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .metric {
+      min-height: 150px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-md);
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--yellow);
+      font-size: 38px;
+      line-height: 1;
+      font-family: var(--font-body);
+      font-weight: 800;
+    }
+
+    .metric:nth-child(2) strong {
+      color: #19beaa;
+    }
+
+    .metric:nth-child(3) strong {
+      color: #ff615c;
+    }
+
+    .metric span {
+      color: #d9e6f5;
+    }
+
+    .impact-apply {
+      margin-top: 28px;
+    }
+
+    /* ---------- STORIES ---------- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .story-card {
+      overflow: hidden;
+      margin: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0, 32, 135, 0.07);
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 220px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .story-card figcaption {
+      padding: 10px 14px 14px;
+      color: var(--blue-950);
+      font-weight: 700;
+    }
+
+    /* ---------- COUNTRIES ---------- */
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .country-link {
+      min-height: 66px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--blue-950);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .country-link:hover {
+      border-color: var(--purple);
+      background: var(--blue-100);
+    }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 60px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    summary {
+      min-height: 62px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      color: var(--blue-600);
+      font-size: 22px;
+    }
+
+    details[open] summary::after {
+      content: "\2212"; /* proper minus */
+    }
+
+    details p {
+      margin: 0;
+      padding: 0 18px 18px;
+      color: var(--muted);
+    }
+
+    /* ---------- SUPPORT ---------- */
+    .support-section {
+      color: white;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(255, 97, 92, 0.3), transparent 22%),
+        linear-gradient(135deg, var(--blue-950), #182e7e);
+    }
+
+    .support-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 76px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 42px;
+    }
+
+    .support-inner h2 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.08;
+    }
+
+    .support-inner p {
+      max-width: 620px;
+      margin: 0;
+      color: #dce5ff;
+      font-size: 17px;
+    }
+
+    .support-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .support-actions .button-secondary {
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .support-actions .button-primary {
+      color: var(--blue-950);
+      background: var(--yellow);
+      box-shadow: none;
+    }
+
+    .support-actions .button-primary:hover {
+      background: var(--green);
+    }
+
+    /* ---------- ANNA WIDGET ---------- */
+    .anna-close {
+      width: 34px;
+      height: 34px;
+      margin-left: auto;
+      color: white;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .anna-widget {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 40;
+      display: grid;
+      justify-items: end;
+      gap: 12px;
+    }
+
+    .anna-panel {
+      width: min(360px, calc(100vw - 32px));
+      height: min(500px, calc(100vh - 110px));
+      min-height: 360px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 20px 60px rgba(0, 20, 72, 0.22);
+    }
+
+    .anna-panel[hidden] {
+      display: none;
+    }
+
+    .anna-header {
+      padding: 15px 17px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      background: var(--blue-950);
+    }
+
+    .anna-avatar {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: var(--blue-950);
+      background: var(--green);
+      border-radius: 50%;
+      font-family: var(--font-body);
+      font-weight: 800;
+    }
+
+    .anna-header strong,
+    .anna-header span {
+      display: block;
+    }
+
+    .anna-header strong {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 17px;
+    }
+
+    .anna-header span {
+      color: #dbe5ff;
+      font-size: 12px;
+    }
+
+    .anna-messages {
+      padding: 15px;
+      flex: 1;
+      overflow-y: auto;
+      background: #f7f8fc;
+    }
+
+    .anna-message {
+      max-width: 90%;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .anna-message-assistant {
+      color: var(--text);
+      background: white;
+      border: 1px solid var(--line);
+      border-top-left-radius: 4px;
+    }
+
+    .anna-message-user {
+      margin-left: auto;
+      color: white;
+      background: var(--blue-950);
+      border-top-right-radius: 4px;
+    }
+
+    .anna-suggestions {
+      padding: 0 15px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: #f7f8fc;
+    }
+
+    .anna-suggestion {
+      padding: 7px 10px;
+      color: var(--blue-950);
+      background: white;
+      border: 1px solid #ccd4ef;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .anna-form {
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .anna-form input {
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .anna-form button {
+      min-width: 46px;
+      color: white;
+      background: var(--blue-950);
+      border: 0;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .anna-toggle {
+      min-height: 54px;
+      padding: 10px 17px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue-950);
+      background: var(--yellow);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(0, 20, 72, 0.22);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .anna-toggle span:first-child {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--blue-950);
+      border-radius: 50%;
+    }
+
+    .anna-disclaimer {
+      margin: 0;
+      padding: 0 14px 10px;
+      color: var(--muted);
+      background: #f7f8fc;
+      font-size: 11px;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      color: #dce8f5;
+      background: #091a31;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 24px;
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 0.6fr);
+      gap: 36px;
+    }
+
+    .footer h3,
+    .footer strong {
+      color: white;
+    }
+
+    .footer h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    .footer p {
+      max-width: 400px;
+      margin: 0;
+      color: #abc0d5;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .footer-links a {
+      color: #c1d1e2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9fb2c5;
+      font-size: 13px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-nav.is-open {
+        display: grid;
+      }
+
+      .mobile-menu {
+        display: grid;
+        place-items: center;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-top: 54px;
+      }
+
+      .hero h1 {
+        max-width: 760px;
+      }
+
+      .application-card {
+        max-width: 680px;
+      }
+
+      .trust-strip {
+        margin-top: 24px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grant-grid,
+      .support-inner,
+      .video-card {
+        grid-template-columns: 1fr;
+      }
+
+      .video-section {
+        padding-top: 20px;
+      }
+
+      .video-copy {
+        padding: 22px;
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .local-call-note {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .country-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .faq {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-inner {
+        min-height: 68px;
+        padding: 10px 16px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 50px;
+      }
+
+      .language-select,
+      .header-actions .button {
+        display: none;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding: 42px 16px 36px;
+      }
+
+      .hero h1 {
+        font-size: 41px;
+        overflow-wrap: anywhere;
+      }
+
+      .hero-description {
+        font-size: 17px;
+      }
+
+      .hero-photo-strip {
+        height: 110px;
+        gap: 7px;
+      }
+
+      .application-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .persona-option label {
+        grid-template-columns: 42px 1fr 18px;
+      }
+
+      .trust-strip {
+        padding: 0 16px;
+      }
+
+      .trust-strip-inner {
+        grid-template-columns: auto 1fr;
+      }
+
+      .trust-link {
+        grid-column: 2;
+      }
+
+      .section {
+        padding: 68px 16px;
+      }
+
+      .steps,
+      .impact-grid,
+      .country-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .impact-inner {
+        padding: 58px 16px;
+      }
+
+      .support-inner {
+        padding: 58px 16px;
+      }
+
+      .support-actions {
+        display: grid;
+      }
+
+      .anna-toggle {
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 0;
+      }
+
+      .anna-toggle span:first-child {
+        width: 34px;
+        height: 34px;
+      }
+
+      .metric {
+        min-height: 125px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        padding: 42px 16px;
+      }
+
+      .footer-bottom {
+        padding-inline: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="WIDU home">
+        <img class="brand-logo"
+             src="widu-logo.svg"
+             alt="WIDU.africa"
+             width="48" height="58">
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#grants">Funding</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#stories">Stories</a>
+        <a href="#countries">Countries</a>
+        <a href="#support">Help</a>
+      </nav>
+
+      <div class="header-actions">
+        <label for="language" class="sr-only">Language</label>
+        <select id="language" class="language-select">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+
+        <a class="button button-secondary" href="https://widu.africa/user/password">
+          Log in
+        </a>
+
+        <a class="button button-primary" href="#application">
+          Apply now
+        </a>
+
+        <button class="mobile-menu" type="button"
+                id="mobile-menu" aria-label="Open menu"
+                aria-controls="mobile-nav" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#grants">Funding</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#stories">Stories</a>
+      <a href="#countries">Countries</a>
+      <a href="#support">Help and contact</a>
+      <a href="https://widu.africa/login-register">Log in</a>
+      <a href="#application">Apply now</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Support Micro and Small Businesses in Africa through Funding and coaching</p>
+
+          <h1 id="hero-title">Grow your business with WIDU.africa</h1>
+
+          <p class="hero-description">
+            Apply for financial support and practical coaching to start,
+            strengthen, or expand a small business.
+          </p>
+
+          <a class="button button-secondary" href="#how-it-works">
+            Learn how WIDU works
+          </a>
+
+          <div class="hero-photo-strip" aria-label="Small businesses in action">
+            <img src="widu-farmer.jpg"
+                 alt="Woman working on a farm"
+                 width="400" height="148" loading="eager">
+            <img src="widu-entrepreneur.jpg"
+                 alt="Small business owner standing outdoors"
+                 width="500" height="148" loading="eager">
+            <img src="widu-chocolate.jpg"
+                 alt="A worker preparing chocolate"
+                 width="360" height="148" loading="eager">
+          </div>
+        </div>
+
+        <form class="application-card" id="application" novalidate>
+          <h2>Find the right application</h2>
+
+          <div class="persona-options" role="radiogroup"
+               aria-label="Applicant type">
+            <div class="persona-option">
+              <input type="radio" id="entrepreneur"
+                     name="applicant" value="entrepreneur" checked>
+              <label for="entrepreneur">
+                <span class="persona-icon" aria-hidden="true">👤</span>
+                <span class="persona-text">
+                  <strong>I am an Entrepreneur</strong>
+                  <span>I own a business in a participating African country</span>
+                </span>
+                <span class="radio-mark" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="persona-option">
+              <input type="radio" id="supporter"
+                     name="applicant" value="supporter">
+              <label for="supporter">
+                <span class="persona-icon" aria-hidden="true">🤝</span>
+                <span class="persona-text">
+                  <strong>I am a Diaspora Member</strong>
+                  <span>I want to support a micro or small business in Africa</span>
+                </span>
+                <span class="radio-mark" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="country-field">
+            <label for="country">Business Country Location</label>
+            <select id="country" name="country" required>
+              <option value="">Select a country</option>
+              <option value="cameroon">Cameroon</option>
+              <option value="cote-divoire">Côte d'Ivoire</option>
+              <option value="ethiopia">Ethiopia</option>
+              <option value="gambia">The Gambia</option>
+              <option value="ghana">Ghana</option>
+              <option value="kenya">Kenya</option>
+              <option value="mali">Mali</option>
+              <option value="senegal">Senegal</option>
+              <option value="togo">Togo</option>
+              <option value="tunisia">Tunisia</option>
+            </select>
+          </div>
+
+          <p class="eligibility-note" id="eligibility-note" aria-live="polite">
+            Choose the business country location to see the right application process.
+          </p>
+
+          <button class="button button-primary button-full"
+                  id="continue-button" type="submit">
+            Apply now
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="trust-strip" aria-label="Application safety information">
+      <div class="trust-strip-inner">
+        <span class="trust-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>WIDU applications are always free.</strong>
+          <span>Never pay a broker or share part of your grant to apply.</span>
+        </div>
+        <a class="trust-link" href="#support">Get official help</a>
+      </div>
+    </aside>
+
+    <section class="section" id="grants" aria-labelledby="grants-title">
+      <div class="section-heading">
+        <p class="eyebrow">Funding pathways</p>
+        <h2 id="grants-title">Explore the WIDU Grants</h2>
+        <p>
+          Choose the route that fits your business and location. Availability,
+          deadlines, and eligibility can vary by country.
+        </p>
+      </div>
+
+      <div class="grant-grid">
+        <article class="grant-card">
+          <div class="grant-card-image">
+            <img src="widu-bakery.jpg"
+                 alt="Hands preparing dough in a small bakery"
+                 loading="lazy" decoding="async">
+            <span class="grant-tag">Original WIDU Grant</span>
+          </div>
+          <div class="grant-card-content">
+            <h3>Grow with a diaspora partner</h3>
+            <p>
+              For new or existing micro and small businesses in WIDU's
+              participating African countries.
+            </p>
+            <ul class="grant-points">
+              <li>Up to <strong>€3,000</strong> in the first round.</li>
+              <li>Up to <strong>€5,000</strong> in the second or third round for
+                entrepreneurs previously supported by WIDU.</li>
+              <li>A diaspora donor and entrepreneur both contribute; WIDU
+                funding is subject to approval and programme rules.</li>
+              <li>Includes three individual business-coaching sessions.</li>
+            </ul>
+            <a class="button button-primary"
+               href="https://widu.africa/user/apply-now-form">
+              Apply now
+            </a>
+            <p class="grant-note">
+              The diaspora donor starts by registering and inviting the
+              entrepreneur. WIDU does not match donors with entrepreneurs.
+              <a href="https://widu.africa/original-widu-grant">
+                See full requirements
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="grant-card">
+          <div class="grant-card-image">
+            <img src="widu-farmer.jpg"
+                 alt="Entrepreneur working in a green agricultural field"
+                 loading="lazy" decoding="async">
+            <span class="grant-tag">Local Calls</span>
+          </div>
+          <div class="grant-card-content">
+            <h3>Apply directly when a call is open</h3>
+            <p>
+              Time-limited, country-specific opportunities for businesses in
+              selected themes or groups.
+            </p>
+            <ul class="grant-points">
+              <li>Entrepreneurs can apply directly; a diaspora donor is not
+                required.</li>
+              <li>Grant amounts, eligible locations, and criteria are set by
+                each call.</li>
+              <li>Some calls close; check the official listing before
+                preparing an application.</li>
+            </ul>
+            <a class="button button-secondary"
+               href="https://widu.africa/local-calls">
+              View current calls
+            </a>
+            <p class="grant-note">
+              #Return4WealthCall in Côte d'Ivoire is closed since November, 30th, 2026. We will provide info on upcoming Local Calls.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works"
+             aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="eyebrow">Original WIDU Grant</p>
+        <h2 id="how-title">How WIDU works</h2>
+        <p>
+          The diaspora donor and entrepreneur work together through the
+          application, investment plan, and coaching process.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-number">1</div>
+          <h3>Donor registers first</h3>
+          <p>
+            A donor aged 18 or older, living in the EU, Switzerland, or Norway,
+            creates an account and invites an entrepreneur.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">2</div>
+          <h3>Build the investment plan</h3>
+          <p>
+            The entrepreneur describes the business and planned expenses;
+            both partners make their required contributions.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">3</div>
+          <h3>Get coaching and review</h3>
+          <p>
+            A local coach provides tailored sessions. WIDU reviews the
+            application and supporting documents before a grant decision.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">4</div>
+          <h3>Document spending</h3>
+          <p>
+            After approval, WIDU initially releases 90% of its grant. Upload
+            receipts for eligible costs to receive the remaining 10%.
+          </p>
+        </article>
+      </div>
+
+      <div class="local-call-note">
+        <div>
+          <h3>Applying through a Local Call instead?</h3>
+          <p>
+            Local Calls are separate, time-limited opportunities. Entrepreneurs
+            apply directly without a diaspora donor; each call has its own
+            eligibility rules and application dates.
+          </p>
+        </div>
+        <a class="button button-secondary"
+           href="https://widu.africa/local-calls">
+          Check open calls
+        </a>
+      </div>
+
+      <div class="section-cta">
+        <a class="button button-primary"
+           href="https://widu.africa/user/apply-now-form">
+          Apply now
+        </a>
+      </div>
+    </section>
+
+    <section class="section video-section" id="widu-video"
+             aria-labelledby="video-title">
+      <div class="section-heading">
+        <p class="eyebrow">Watch and learn</p>
+        <h2 id="video-title">WIDU Application Journey</h2>
+        <p>
+          Get a quick and simple step-by-step WIDU application process through a video presentation and a series of tutorials guiding you through each stage.
+        </p>
+      </div>
+
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/sQmQPfBHAGM?rel=0"
+            title="WIDU.africa: how the Original WIDU Grant works"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-copy">
+          <h3>A clearer first step for your business</h3>
+          <p>
+            The Original WIDU Grant starts with a diaspora donor inviting an
+            entrepreneur. WIDU then combines the partners' investments with
+            coaching and a grant, subject to eligibility and approval.
+          </p>
+          <a class="button button-primary"
+             href="https://widu.africa/user/apply-now-form">
+            Apply now
+          </a>
+          <a class="video-fallback"
+             href="https://www.youtube.com/watch?v=sQmQPfBHAGM"
+             target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section" id="impact"
+             aria-labelledby="impact-title">
+      <div class="impact-inner">
+        <p class="eyebrow" style="color:#8fbff1">
+          WIDU's impact
+        </p>
+        <h2 id="impact-title">Support that creates lasting opportunity</h2>
+
+        <div class="impact-grid">
+          <div class="metric">
+            <strong>8,128</strong>
+            <span>Businesses supported</span>
+          </div>
+
+          <div class="metric">
+            <strong>47%</strong>
+            <span>Female entrepreneurs</span>
+          </div>
+
+          <div class="metric">
+            <strong>13.0M€</strong>
+            <span>Grants disbursed</span>
+          </div>
+
+          <div class="metric">
+            <strong>12.9M€</strong>
+            <span>Joint investment mobilized</span>
+          </div>
+
+          <div class="metric">
+            <strong>19,174</strong>
+            <span>Jobs created and maintained</span>
+          </div>
+        </div>
+        <div class="impact-apply">
+          <a class="button button-primary"
+             href="https://widu.africa/user/apply-now-form">
+            Apply now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stories" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <p class="eyebrow">Entrepreneurs in action</p>
+        <h2 id="stories-title">Ideas become local opportunity</h2>
+        <p>
+          Discover our success stories and get inspired by new business ideas.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <figure class="story-card">
+          <img src="Livestock%20Farming.jpg"
+               alt="Woman standing in a cattle shed with cows and a man nearby"
+               loading="lazy" decoding="async" width="1152" height="768">
+          <figcaption>Livestock Farming and Food Production</figcaption>
+        </figure>
+        <figure class="story-card">
+          <img src="widu-bakery.jpg" alt="Baker preparing dough by hand"
+               loading="lazy" decoding="async" width="400" height="220">
+          <figcaption>Local Food Businesses</figcaption>
+        </figure>
+        <figure class="story-card">
+          <img src="widu-poultry.jpg"
+               alt="Entrepreneur reviewing a poultry business"
+               loading="lazy" decoding="async" width="400" height="220">
+          <figcaption>Poultry Farming</figcaption>
+        </figure>
+        <figure class="story-card">
+          <img src="widu-entrepreneur.jpg"
+               alt="Entrepreneur standing in a green landscape"
+               loading="lazy" decoding="async" width="400" height="220">
+          <figcaption>Agriculture and Livestock</figcaption>
+        </figure>
+        <figure class="story-card">
+          <img src="widu-coaching.jpg"
+               alt="People working together outdoors to plant a sapling"
+               loading="lazy" decoding="async" width="400" height="220">
+          <figcaption>Community and environmental action</figcaption>
+        </figure>
+        <figure class="story-card">
+          <img src="widu-chocolate.jpg"
+               alt="Worker preparing chocolate in a production space"
+               loading="lazy" decoding="async" width="400" height="220">
+          <figcaption>Chocolate manufacturing</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-cta">
+        <a class="button button-primary"
+           href="https://widu.africa/user/apply-now-form">
+          Apply now
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="countries"
+             aria-labelledby="countries-title">
+      <div class="section-heading">
+        <p class="eyebrow">Participating countries</p>
+        <h2 id="countries-title">Choose your country</h2>
+        <p>
+          Applications and requirements may differ depending on location.
+        </p>
+      </div>
+
+      <div class="country-grid">
+        <a class="country-link" href="https://widu.africa/cameroon"><span>Cameroon</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/cote-divoire"><span>Côte d'Ivoire</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/ethiopia"><span>Ethiopia</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/gambia"><span>The Gambia</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/ghana"><span>Ghana</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/kenya"><span>Kenya</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/mali"><span>Mali</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/senegal"><span>Senegal</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/togo"><span>Togo</span><span aria-hidden="true">→</span></a>
+        <a class="country-link" href="https://widu.africa/tunisia"><span>Tunisia</span><span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="faq">
+        <div class="section-heading">
+          <p class="eyebrow">Need help?</p>
+          <h2 id="faq-title">Answers before you apply</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>How much funding is available?</summary>
+            <p>
+              The Original WIDU Grant can provide up to €3,000 in the first
+              round and up to €5,000 in the second or third round for
+              previously supported entrepreneurs. Amounts depend on the
+              investment round, eligibility, and WIDU approval.
+            </p>
+          </details>
+
+          <details>
+            <summary>Do I need a diaspora supporter?</summary>
+            <p>
+              For the Original WIDU Grant, yes: the donor registers first
+              and invites the entrepreneur. Local Calls are separate and do
+              not require a diaspora donor, but only when a call is open.
+            </p>
+          </details>
+
+          <details>
+            <summary>Who can apply for the Original WIDU Grant?</summary>
+            <p>
+              The entrepreneur must be at least 18, run or plan a micro or
+              small business in a participating country, and meet the
+              programme's requirements. The official guide currently lists
+              a maximum of 20 employees. Donors must be 18+ and live in the
+              EU, Switzerland, or Norway.
+            </p>
+          </details>
+
+          <details>
+            <summary>Do WIDU grants have to be repaid?</summary>
+            <p>
+              WIDU describes this support as a grant that does not have to
+              be repaid. Recipients must use the approved investment plan
+              and provide receipts for eligible spending.
+            </p>
+          </details>
+
+          <details>
+            <summary>Is the Corona Business Grant still available?</summary>
+            <p>
+              No. WIDU states that the Corona Business Grant closed at the
+              end of January 2023. Check the current Local Calls page for
+              other time-limited opportunities.
+            </p>
+          </details>
+
+          <details>
+            <summary>Does it cost anything to apply?</summary>
+            <p>
+              No. WIDU funding and coaching are free. Never pay a broker or
+              give anyone a share of your grant.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-section" id="support"
+             aria-labelledby="support-title">
+      <div class="support-inner">
+        <div>
+          <p class="eyebrow" style="color:#ff9700">Support</p>
+          <h2 id="support-title">Questions about your next step?</h2>
+          <p>
+            Ask Anna, your personal guide, or contact WIDU through its
+            official support form for help.
+          </p>
+        </div>
+        <div class="support-actions">
+          <a class="button button-primary"
+             href="https://widu.africa/user/apply-now-form">
+            Apply now
+          </a>
+          <button class="button button-primary" type="button" id="ask-anna">
+            Ask Anna
+          </button>
+          <a class="button button-secondary"
+             href="https://widu.africa/contact">
+            Contact WIDU
+          </a>
+          <a class="button button-secondary"
+             href="https://widu.africa/widu-information-sessions">
+            Free information sessions
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h3>WIDU</h3>
+        <p>
+          WIDU.africa is a project co-financed by the European Union and the Gates Foundation and implemented by the Deutsche Gesellschaft für internationale Zusammenarbeit (GIZ) GmbH on behalf of the German Federal Ministry for Economic Cooperation and Development (BMZ), together with the Team Europe Initiative Investing in Young Businesses in Africa.
+
+
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Application links">
+        <strong>Applications</strong>
+        <a href="https://widu.africa/user/entrepreneur-form">Entrepreneurs</a>
+        <a href="https://widu.africa/user/register-form">Diaspora supporters</a>
+        <a href="https://widu.africa/local-calls">Local Calls</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Programme links">
+        <strong>Programme</strong>
+        <a href="#grants">Funding</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#stories">Stories</a>
+        <a href="#impact">Impact</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Legal links">
+        <strong>Legal</strong>
+        <a href="https://widu.africa/faqs">FAQs</a>
+        <a href="https://widu.africa/dataprotection">Data protection</a>
+        <a href="https://widu.africa/contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      WIDU homepage prototype · Grant details and availability can change.
+      Confirm current terms on WIDU.africa.
+    </div>
+  </footer>
+
+  <aside class="anna-widget" aria-label="Anna help chat">
+    <section class="anna-panel" id="anna-panel" role="dialog"
+             aria-labelledby="anna-title" hidden>
+      <header class="anna-header">
+        <span class="anna-avatar" aria-hidden="true">A</span>
+        <div>
+          <strong id="anna-title">Anna</strong>
+          <span>WIDU guide · demo</span>
+        </div>
+        <button class="anna-close" id="anna-close" type="button"
+                aria-label="Close Anna chat">×</button>
+      </header>
+
+      <div class="anna-messages" id="anna-messages"
+           role="log" aria-live="polite" aria-relevant="additions">
+        <p class="anna-message anna-message-assistant">
+          Hi, I'm Anna, your WIDU guide. Ask me about grants, eligibility, or
+          how to apply.
+        </p>
+      </div>
+
+      <div class="anna-suggestions" aria-label="Suggested questions">
+        <button class="anna-suggestion" type="button"
+                data-question="What grants are available?">Grant options</button>
+        <button class="anna-suggestion" type="button"
+                data-question="How does the Original WIDU Grant work?">How to apply</button>
+        <button class="anna-suggestion" type="button"
+                data-question="Who is eligible?">Eligibility</button>
+      </div>
+
+      <p class="anna-disclaimer">
+        Messages are not sent to WIDU support teams.
+        For personal support, use the
+        <a href="https://widu.africa/contact">official contact form</a>.
+      </p>
+
+      <form class="anna-form" id="anna-form">
+        <label class="sr-only" for="anna-input">Ask Anna a question</label>
+        <input id="anna-input" name="question" type="text"
+               placeholder="Type a question…" autocomplete="off" required>
+        <button type="submit" aria-label="Send message">→</button>
+      </form>
+    </section>
+
+    <button class="anna-toggle" id="anna-toggle" type="button"
+            aria-controls="anna-panel" aria-expanded="false">
+      <span aria-hidden="true">✦</span>
+      Chat with Anna
+    </button>
+  </aside>
+
+  <script>
+    "use strict";
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    const countrySelect   = $("#country");
+    const eligibilityNote = $("#eligibility-note");
+    const applicationForm = $("#application");
+    const applicantInputs = $$('input[name="applicant"]');
+    const mobileMenu      = $("#mobile-menu");
+    const mobileNav       = $("#mobile-nav");
+    const annaPanel       = $("#anna-panel");
+    const annaToggle      = $("#anna-toggle");
+    const annaClose       = $("#anna-close");
+    const annaForm        = $("#anna-form");
+    const annaInput       = $("#anna-input");
+    const annaMessages    = $("#anna-messages");
+    const languageSelect  = $("#language");
+
+    function getSelectedApplicant() {
+      const checked = $('input[name="applicant"]:checked');
+      return checked ? checked.value : "entrepreneur";
+    }
+
+    function updateEligibilityNote() {
+      if (!countrySelect.value) {
+        eligibilityNote.textContent =
+          "Choose the business country location. Original WIDU Grant applications need a diaspora donor; Local Calls may allow direct applications. WIDU does not match donor with entrepreneurs";
+        return;
+      }
+
+      const countryName = countrySelect.options[countrySelect.selectedIndex].text;
+      const selectedApplicant = getSelectedApplicant();
+
+      if (selectedApplicant === "entrepreneur") {
+        eligibilityNote.textContent =
+          `${countryName} is a participating country. For the Original Grant, ask your donor to register and invite you; Local Calls may have a direct route.`;
+      } else {
+        eligibilityNote.textContent =
+          `${countryName} is a participating country. Original Grant donors must live in the EU, Switzerland, or Norway.`;
+      }
+    }
+
+    countrySelect.addEventListener("change", updateEligibilityNote);
+
+    applicantInputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        applicationForm.dataset.applicant = input.value;
+        updateEligibilityNote();
+      });
+    });
+
+    applicationForm.dataset.applicant = "entrepreneur";
+
+    applicationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!countrySelect.value) {
+        eligibilityNote.textContent =
+          "Please select the business country before continuing.";
+        countrySelect.focus();
+        return;
+      }
+
+      const selectedApplicant = getSelectedApplicant();
+      const applicationUrl =
+        selectedApplicant === "supporter"
+          ? "https://widu.africa/user/register-form"
+          : "https://widu.africa/user/entrepreneur-form";
+
+      eligibilityNote.textContent = "Opening WIDU's official application page…";
+      window.location.assign(applicationUrl);
+    });
+
+    mobileMenu.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("is-open");
+      mobileMenu.setAttribute("aria-expanded", String(isOpen));
+      mobileMenu.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    $$("a", mobileNav).forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("is-open");
+        mobileMenu.setAttribute("aria-expanded", "false");
+        mobileMenu.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    if (languageSelect) {
+      languageSelect.addEventListener("change", () => {
+        document.documentElement.lang = languageSelect.value;
+      });
+    }
+
+    function setAnnaOpen(isOpen) {
+      annaPanel.hidden = !isOpen;
+      annaToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        annaInput.focus();
+      } else {
+        annaToggle.focus();
+      }
+    }
+
+    annaToggle.addEventListener("click", () => {
+      setAnnaOpen(annaPanel.hidden);
+    });
+
+    annaClose.addEventListener("click", () => {
+      setAnnaOpen(false);
+    });
+
+    const askAnnaBtn = $("#ask-anna");
+    if (askAnnaBtn) {
+      askAnnaBtn.addEventListener("click", () => setAnnaOpen(true));
+    }
+
+    function addAnnaMessage(text, sender) {
+      const message = document.createElement("p");
+      message.className = `anna-message anna-message-${sender}`;
+      message.textContent = text;
+      annaMessages.append(message);
+      annaMessages.scrollTop = annaMessages.scrollHeight;
+    }
+
+    function getAnnaReply(question) {
+      const text = question.toLowerCase();
+
+      if (/local call|thematic|special call/.test(text)) {
+        return "Local Calls are time-limited and country- or theme-specific. Entrepreneurs can apply directly without a diaspora donor when a call is open. Check WIDU's current Local Calls listing for deadlines and criteria.";
+      }
+
+      if (/grant|amount|fund|money|how much/.test(text)) {
+        return "The Original WIDU Grant can provide up to €3,000 in the first round and up to €5,000 in rounds two or three for previously supported entrepreneurs. Local Calls have their own rules and amounts; all grants depend on eligibility and approval.";
+      }
+
+      if (/eligible|who can|country|employee|age/.test(text)) {
+        return "For the Original Grant, the entrepreneur must be 18+ and have a micro or small business in a participating African country (the official guide lists up to 20 employees). The donor must be 18+ and live in the EU, Switzerland, or Norway. Local Calls use separate criteria.";
+      }
+
+      if (/how|apply|process|step|start/.test(text)) {
+        return "For the Original Grant, the donor registers first and invites the entrepreneur. Together they complete the business and investment plan; the entrepreneur receives three individual coaching sessions. WIDU reviews the project, and approved grant spending must be documented with receipts.";
+      }
+
+      if (/free|cost|pay|repay|broker/.test(text)) {
+        return "WIDU says its funding and coaching are free, and its grants do not have to be repaid. Never pay a broker or give anyone a share of your grant. Keep receipts for approved project spending.";
+      }
+
+      if (/contact|human|support|person/.test(text)) {
+        return "For personal help with an application, please use WIDU's official contact form. This demo chat does not send messages to WIDU.";
+      }
+
+      return "I can help with grant options, eligibility, the Original Grant process, or costs. For personal support, use WIDU's official contact form.";
+    }
+
+    function sendAnnaQuestion(question) {
+      const trimmedQuestion = question.trim();
+      if (!trimmedQuestion) return;
+
+      addAnnaMessage(trimmedQuestion, "user");
+      addAnnaMessage(getAnnaReply(trimmedQuestion), "assistant");
+    }
+
+    annaForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendAnnaQuestion(annaInput.value);
+      annaInput.value = "";
+      annaInput.focus();
+    });
+
+    $$(".anna-suggestion").forEach((button) => {
+      button.addEventListener("click", () => {
+        sendAnnaQuestion(button.dataset.question || "");
+      });
+    });
+
+    updateEligibilityNote();
+    annaToggle.setAttribute("aria-expanded", "false");
+  </script>
+</body>
+</html>
