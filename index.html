@@ -1866,7 +1866,7 @@ professional business coaching to help turn your shared ambitions into reality.
               <li>Up to <strong>€3,000</strong> in the first round.</li>
               <li>Up to <strong>€5,000</strong> in the second or third round for
                 entrepreneurs previously supported by WIDU.</li>
-              <li>A diaspora donor and entrepreneur both contribute; WIDU
+              <li>A diaspora partner and entrepreneur both contribute; WIDU
                 funding is subject to approval and programme rules.</li>
               <li>Includes three individual business-coaching sessions.</li>
             </ul>
@@ -1898,7 +1898,7 @@ professional business coaching to help turn your shared ambitions into reality.
               selected themes or groups.
             </p>
             <ul class="grant-points">
-              <li>Entrepreneurs can apply directly; a diaspora donor is not
+              <li>Entrepreneurs can apply directly; a diaspora partner is not
                 required.</li>
               <li>Grant amounts, eligible locations, and criteria are set by
                 each call.</li>
@@ -2229,7 +2229,7 @@ professional business coaching to help turn your shared ambitions into reality.
             <p>
               For the Original WIDU Grant, yes: the donor registers first
               and invites the entrepreneur. Local Calls are separate and do
-              not require a diaspora donor, but only when a call is open.
+              not require a diaspora partner, but only when a call is open.
             </p>
           </details>
 
@@ -2459,16 +2459,16 @@ professional business coaching to help turn your shared ambitions into reality.
         }
         const countryName = selectedOptionText(residenceCountrySelect);
         eligibilityNote.textContent =
-          `${countryName} is eligible. The diaspora donor registers first and invites the entrepreneur; WIDU does not match donors with entrepreneurs.`;
+          `${countryName} is eligible. The diaspora partner registers first and invites the entrepreneur; WIDU does not match partners with entrepreneurs.`;
       } else {
         if (!businessCountrySelect.value) {
           eligibilityNote.textContent =
-            "Select the business country location. For the Original Grant, ask your donor to register and invite you; Local Calls may allow direct applications.";
+            "Select the business country location. For the Original Grant, ask your partner to register and invite you; Local Calls may allow direct applications.";
           return;
         }
         const countryName = selectedOptionText(businessCountrySelect);
         eligibilityNote.textContent =
-          `${countryName} is a participating country. For the Original Grant, ask your donor to register and invite you; Local Calls may have a direct route.`;
+          `${countryName} is a participating country. For the Original Grant, ask your partner to register and invite you; Local Calls may have a direct route.`;
       }
     }
 
