@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WIDU.africa - Support Micro & Small businesses in Africa</title>
+  <title>WIDU.africa - Connecting Diaspora and Entrepreneurs in Africa</title>
 
   <style>
     :root {
@@ -16,6 +16,7 @@
       --green-100: #e9f9f7;
       --purple: #8f4099;
       --coral: #ff615c;
+      --brown: #8b5a2b;
       --text: #1d2939;
       --muted: #667085;
       --line: #d9e2ec;
@@ -112,8 +113,6 @@
       font-weight: 400;
     }
 
-    /* Keep letter-spacing tighter on large headings so the display font
-       reads as intended */
     h1,
     h2 {
       letter-spacing: -0.025em;
@@ -123,7 +122,6 @@
       letter-spacing: -0.015em;
     }
 
-    /* Non-title text remains in the body font */
     .eyebrow,
     .hero-description,
     p,
@@ -140,7 +138,6 @@
       font-family: var(--font-body);
     }
 
-    /* Strong (bold body text) stays in body font and bold weight */
     strong,
     .persona-text strong,
     .grant-points strong,
@@ -514,18 +511,13 @@
       outline-offset: 3px;
     }
 
-    .persona-option:nth-child(2) .persona-icon {
-      color: var(--purple);
-      background: rgba(143, 64, 153, 0.1);
-    }
-
     .persona-icon {
       width: 44px;
       height: 44px;
       display: grid;
       place-items: center;
-      color: var(--blue-700);
-      background: #e8f1fb;
+      color: var(--brown);
+      background: rgba(139, 90, 43, 0.12);
       border-radius: 50%;
       font-size: 20px;
     }
@@ -575,6 +567,11 @@
       background: white;
       border: 1.5px solid var(--line);
       border-radius: 10px;
+    }
+
+    /* The diaspora residence field is hidden until that persona is chosen */
+    .country-field[hidden] {
+      display: none;
     }
 
     .eligibility-note {
@@ -1047,7 +1044,7 @@
     }
 
     details[open] summary::after {
-      content: "\2212"; /* proper minus */
+      content: "\2212";
     }
 
     details p {
@@ -1160,13 +1157,10 @@
     .anna-avatar {
       width: 40px;
       height: 40px;
-      display: grid;
-      place-items: center;
-      color: var(--blue-950);
-      background: var(--green);
+      flex: 0 0 40px;
+      display: block;
+      object-fit: cover;
       border-radius: 50%;
-      font-family: var(--font-body);
-      font-weight: 800;
     }
 
     .anna-header strong,
@@ -1614,13 +1608,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
         <div>
-          <p class="eyebrow">Support Micro and Small Businesses in Africa through Funding and coaching</p>
+          <p class="eyebrow">Connecting Diaspora and Entrepreneurs in Africa</p>
 
-          <h1 id="hero-title">Grow your business with WIDU.africa</h1>
+          <h1 id="hero-title">Together, we build businesses in Africa.</h1>
 
           <p class="hero-description">
-            Apply for financial support and practical coaching to start,
-            strengthen, or expand a small business.
+            Support a business in Africa together with someone you know. WIDU adds funding and
+professional business coaching to help turn your shared ambitions into reality.
           </p>
 
           <a class="button button-secondary" href="#how-it-works">
@@ -1641,13 +1635,28 @@
         </div>
 
         <form class="application-card" id="application" novalidate>
-          <h2>Find the right application</h2>
+          <h2>Start a project</h2>
 
           <div class="persona-options" role="radiogroup"
                aria-label="Applicant type">
+            <!-- Diaspora member first (default selected) -->
+            <div class="persona-option">
+              <input type="radio" id="supporter"
+                     name="applicant" value="supporter" checked>
+              <label for="supporter">
+                <span class="persona-icon" aria-hidden="true">🤝🏽</span>
+                <span class="persona-text">
+                  <strong>I am a Diaspora Member</strong>
+                  <span>I want to support a micro or small business in Africa</span>
+                </span>
+                <span class="radio-mark" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <!-- Entrepreneur second -->
             <div class="persona-option">
               <input type="radio" id="entrepreneur"
-                     name="applicant" value="entrepreneur" checked>
+                     name="applicant" value="entrepreneur">
               <label for="entrepreneur">
                 <span class="persona-icon" aria-hidden="true">👤</span>
                 <span class="persona-text">
@@ -1657,24 +1666,12 @@
                 <span class="radio-mark" aria-hidden="true"></span>
               </label>
             </div>
-
-            <div class="persona-option">
-              <input type="radio" id="supporter"
-                     name="applicant" value="supporter">
-              <label for="supporter">
-                <span class="persona-icon" aria-hidden="true">🤝</span>
-                <span class="persona-text">
-                  <strong>I am a Diaspora Member</strong>
-                  <span>I want to support a micro or small business in Africa</span>
-                </span>
-                <span class="radio-mark" aria-hidden="true"></span>
-              </label>
-            </div>
           </div>
 
-          <div class="country-field">
+          <!-- Entrepreneur: business country location -->
+          <div class="country-field" id="business-country-field" hidden>
             <label for="country">Business Country Location</label>
-            <select id="country" name="country" required>
+            <select id="country" name="country">
               <option value="">Select a country</option>
               <option value="cameroon">Cameroon</option>
               <option value="cote-divoire">Côte d'Ivoire</option>
@@ -1689,8 +1686,50 @@
             </select>
           </div>
 
+          <!-- Diaspora: country of residence (EU + Norway, Switzerland, UK) -->
+          <div class="country-field" id="residence-country-field">
+            <label for="residence-country">Country of Residence</label>
+            <select id="residence-country" name="residence-country">
+              <option value="">Select a country</option>
+              <optgroup label="European Union">
+                <option value="austria">Austria</option>
+                <option value="belgium">Belgium</option>
+                <option value="bulgaria">Bulgaria</option>
+                <option value="croatia">Croatia</option>
+                <option value="cyprus">Cyprus</option>
+                <option value="czechia">Czechia</option>
+                <option value="denmark">Denmark</option>
+                <option value="estonia">Estonia</option>
+                <option value="finland">Finland</option>
+                <option value="france">France</option>
+                <option value="germany">Germany</option>
+                <option value="greece">Greece</option>
+                <option value="hungary">Hungary</option>
+                <option value="ireland">Ireland</option>
+                <option value="italy">Italy</option>
+                <option value="latvia">Latvia</option>
+                <option value="lithuania">Lithuania</option>
+                <option value="luxembourg">Luxembourg</option>
+                <option value="malta">Malta</option>
+                <option value="netherlands">Netherlands</option>
+                <option value="poland">Poland</option>
+                <option value="portugal">Portugal</option>
+                <option value="romania">Romania</option>
+                <option value="slovakia">Slovakia</option>
+                <option value="slovenia">Slovenia</option>
+                <option value="spain">Spain</option>
+                <option value="sweden">Sweden</option>
+              </optgroup>
+              <optgroup label="Other eligible countries">
+                <option value="norway">Norway</option>
+                <option value="switzerland">Switzerland</option>
+                <option value="united-kingdom">United Kingdom</option>
+              </optgroup>
+            </select>
+          </div>
+
           <p class="eligibility-note" id="eligibility-note" aria-live="polite">
-            Choose the business country location to see the right application process.
+            Select your country of residence to confirm your eligibility.
           </p>
 
           <button class="button button-primary button-full"
@@ -2223,73 +2262,115 @@
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-    const countrySelect   = $("#country");
-    const eligibilityNote = $("#eligibility-note");
-    const applicationForm = $("#application");
-    const applicantInputs = $$('input[name="applicant"]');
-    const mobileMenu      = $("#mobile-menu");
-    const mobileNav       = $("#mobile-nav");
-    const annaPanel       = $("#anna-panel");
-    const annaToggle      = $("#anna-toggle");
-    const annaClose       = $("#anna-close");
-    const annaForm        = $("#anna-form");
-    const annaInput       = $("#anna-input");
-    const annaMessages    = $("#anna-messages");
-    const languageSelect  = $("#language");
+    const businessCountryField  = $("#business-country-field");
+    const residenceCountryField = $("#residence-country-field");
+    const businessCountrySelect = $("#country");
+    const residenceCountrySelect = $("#residence-country");
+    const eligibilityNote       = $("#eligibility-note");
+    const applicationForm       = $("#application");
+    const applicantInputs       = $$('input[name="applicant"]');
+    const mobileMenu            = $("#mobile-menu");
+    const mobileNav             = $("#mobile-nav");
+    const annaPanel             = $("#anna-panel");
+    const annaToggle            = $("#anna-toggle");
+    const annaClose             = $("#anna-close");
+    const annaForm              = $("#anna-form");
+    const annaInput             = $("#anna-input");
+    const annaMessages          = $("#anna-messages");
+    const languageSelect        = $("#language");
 
     function getSelectedApplicant() {
       const checked = $('input[name="applicant"]:checked');
-      return checked ? checked.value : "entrepreneur";
+      return checked ? checked.value : "supporter";
+    }
+
+    function selectedOptionText(select) {
+      return select.options[select.selectedIndex]
+        ? select.options[select.selectedIndex].text
+        : "";
+    }
+
+    function updatePersonaFields() {
+      const applicant = getSelectedApplicant();
+
+      if (applicant === "supporter") {
+        residenceCountryField.hidden = false;
+        businessCountryField.hidden = true;
+        businessCountrySelect.required = false;
+        residenceCountrySelect.required = true;
+      } else {
+        businessCountryField.hidden = false;
+        residenceCountryField.hidden = true;
+        businessCountrySelect.required = true;
+        residenceCountrySelect.required = false;
+      }
+
+      updateEligibilityNote();
     }
 
     function updateEligibilityNote() {
-      if (!countrySelect.value) {
+      const applicant = getSelectedApplicant();
+
+      if (applicant === "supporter") {
+        if (!residenceCountrySelect.value) {
+          eligibilityNote.textContent =
+            "Select your country of residence. Original WIDU Grant donors must live in the EU, Norway, Switzerland, or the UK.";
+          return;
+        }
+        const countryName = selectedOptionText(residenceCountrySelect);
         eligibilityNote.textContent =
-          "Choose the business country location. Original WIDU Grant applications need a diaspora donor; Local Calls may allow direct applications. WIDU does not match donor with entrepreneurs";
-        return;
-      }
-
-      const countryName = countrySelect.options[countrySelect.selectedIndex].text;
-      const selectedApplicant = getSelectedApplicant();
-
-      if (selectedApplicant === "entrepreneur") {
+          `${countryName} is eligible. The diaspora donor registers first and invites the entrepreneur; WIDU does not match donors with entrepreneurs.`;
+      } else {
+        if (!businessCountrySelect.value) {
+          eligibilityNote.textContent =
+            "Select the business country location. For the Original Grant, ask your donor to register and invite you; Local Calls may allow direct applications.";
+          return;
+        }
+        const countryName = selectedOptionText(businessCountrySelect);
         eligibilityNote.textContent =
           `${countryName} is a participating country. For the Original Grant, ask your donor to register and invite you; Local Calls may have a direct route.`;
-      } else {
-        eligibilityNote.textContent =
-          `${countryName} is a participating country. Original Grant donors must live in the EU, Switzerland, or Norway.`;
       }
     }
 
-    countrySelect.addEventListener("change", updateEligibilityNote);
+    businessCountrySelect.addEventListener("change", updateEligibilityNote);
+    residenceCountrySelect.addEventListener("change", updateEligibilityNote);
 
     applicantInputs.forEach((input) => {
       input.addEventListener("change", () => {
         applicationForm.dataset.applicant = input.value;
-        updateEligibilityNote();
+        updatePersonaFields();
       });
     });
 
-    applicationForm.dataset.applicant = "entrepreneur";
+    applicationForm.dataset.applicant = "supporter";
+    updatePersonaFields();
 
     applicationForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      if (!countrySelect.value) {
-        eligibilityNote.textContent =
-          "Please select the business country before continuing.";
-        countrySelect.focus();
+      const applicant = getSelectedApplicant();
+
+      if (applicant === "supporter") {
+        if (!residenceCountrySelect.value) {
+          eligibilityNote.textContent =
+            "Please select your country of residence before continuing.";
+          residenceCountrySelect.focus();
+          return;
+        }
+        eligibilityNote.textContent = "Opening WIDU's diaspora registration page…";
+        window.location.assign("https://widu.africa/user/register-form");
         return;
       }
 
-      const selectedApplicant = getSelectedApplicant();
-      const applicationUrl =
-        selectedApplicant === "supporter"
-          ? "https://widu.africa/user/register-form"
-          : "https://widu.africa/user/entrepreneur-form";
+      if (!businessCountrySelect.value) {
+        eligibilityNote.textContent =
+          "Please select the business country before continuing.";
+        businessCountrySelect.focus();
+        return;
+      }
 
-      eligibilityNote.textContent = "Opening WIDU's official application page…";
-      window.location.assign(applicationUrl);
+      eligibilityNote.textContent = "Opening WIDU's entrepreneur application page…";
+      window.location.assign("https://widu.africa/user/entrepreneur-form");
     });
 
     mobileMenu.addEventListener("click", () => {
@@ -2355,7 +2436,7 @@
       }
 
       if (/eligible|who can|country|employee|age/.test(text)) {
-        return "For the Original Grant, the entrepreneur must be 18+ and have a micro or small business in a participating African country (the official guide lists up to 20 employees). The donor must be 18+ and live in the EU, Switzerland, or Norway. Local Calls use separate criteria.";
+        return "For the Original Grant, the entrepreneur must be 18+ and have a micro or small business in a participating African country (the official guide lists up to 20 employees). The donor must be 18+ and live in the EU, Norway, Switzerland, or the UK. Local Calls use separate criteria.";
       }
 
       if (/how|apply|process|step|start/.test(text)) {
@@ -2394,7 +2475,6 @@
       });
     });
 
-    updateEligibilityNote();
     annaToggle.setAttribute("aria-expanded", "false");
   </script>
 </body>
